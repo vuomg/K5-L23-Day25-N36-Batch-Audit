@@ -1,0 +1,41 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo3,s03f45,p2,Cyclist,2,tool,Y,E1,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): xe máy điện quay sang trái, mặt trước box ở bên phải"
+lo3,s05f24,p9,Cyclist,2,tool,Y,E1,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): xe máy điện quay sang trái, mặt trước box ở bên phải"
+lo3,s03f45,p34,Cyclist,2,tool,Y,E1,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): người đạp xe quay sang trái, mặt trước box ở bên phải"
+lo3,s05f24,p30,Cyclist,2,tool,Y,E1,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): xe máy quay sang phải, mặt trước box ở bên trái"
+lo3,s04f59,p14,Cyclist,2,tool,Y,E1,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): người dắt xe đạp quay sang trái, mặt trước box ở bên phải"
+lo3,s01f33,p3,Cyclist,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, bụi cây che"
+lo3,s03f45,p38,Cyclist,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, không thấy người, bị cây che"
+lo3,s03f45,p37,Cyclist,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, không thấy người, bị cây che"
+lo3,s03f45,p10,Cyclist,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, không thấy người"
+lo3,s03f45,p5,Cyclist,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, người trong ảnh thuộc box p2 ở phía trước"
+lo3,s04f59,p9,Cyclist,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, lan can che"
+lo3,s01f33,p23,Cyclist,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, cụm xe máy đỗ, không phân biệt được hướng"
+lo3,s03f14,p19,Car,2,tool,Y,OK,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): box ôm đúng xe, hướng đúng"
+lo3,s04f59,p12,Car,2,tool,Y,OK,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): box ôm đúng xe, hướng đúng"
+lo3,s04f59,p11,Car,2,tool,Y,OK,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): box ôm đúng xe, hướng đúng"
+lo3,s03f14,p22,Car,2,tool,Y,OK,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): box ôm đúng xe, hướng đúng"
+lo3,s05f12,p33,Car,2,tool,Y,OK,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): box ôm đúng xe, hướng đúng"
+lo3,s01f33,p22,Car,2,tool,Y,OK,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): box ôm đúng xe, hướng đúng"
+lo3,s03f45,p17,Cyclist,3,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, cây che"
+lo3,s04f59,p1,Cyclist,3,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, tối, không chắc hướng"
+lo6,s01f43,p10,Car,2,tool,Y,E2,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): bản gốc lơ lửng trên mặt đường, bản sửa đáy chạm đường"
+lo6,s01f43,p19,Car,2,tool,Y,E2,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): bản gốc lơ lửng trên mặt đường, bản sửa đáy chạm đường"
+lo6,s01f43,p23,Cyclist,2,tool,Y,E2,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): bản gốc lơ lửng trên mặt đường, bản sửa đáy chạm đường"
+lo6,s03f57,p16,Car,3,tool,Y,OK,,box,N,ảnh camera + box chiếu bằng script (không mở CVAT): bản sửa: đáy box chạm đường
+lo6,s03f57,p22,Cyclist,3,tool,Y,OK,,box,N,ảnh camera + box chiếu bằng script (không mở CVAT): bản sửa: đáy box chạm đường
+lo4,s05f09,p5,Car,2,tool,Y,E3,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): bản gốc box cắt vào thân xe, bản sửa ôm đủ xe"
+lo4,s04f27,p7,Car,2,tool,Y,E3,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): bản gốc nóc và đuôi xe lòi ngoài box, bản sửa ôm đủ"
+lo4,s04f07,p6,Car,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, khác biệt trước/sau khó thấy ở góc này"
+lo4,s03f52,p31,Car,3,tool,Y,OK,,box,N,ảnh camera + box chiếu bằng script (không mở CVAT): bản sửa: box ôm xe
+lo4,s04f27,p2,Car,3,tool,Y,OK,,box,N,ảnh camera + box chiếu bằng script (không mở CVAT): bản sửa: box ôm xe
+lo1,s04f15,p1,Car,2,tool,Y,E7,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): bản gốc đuôi xe lòi ngoài box, bản sửa khớp"
+lo1,s04f15,p22,Car,2,tool,Y,E7,nang,lot,Y,"ảnh camera + box chiếu bằng script (không mở CVAT): bản gốc box lệch ngang khỏi xe, bản sửa khớp"
+lo1,s05f39,p29,Car,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, lệch quá ít để thấy trên ảnh"
+lo1,s01f59,p26,Car,3,tool,Y,OK,,box,N,ảnh camera + box chiếu bằng script (không mở CVAT): bản sửa: box ôm xe
+lo1,s05f39,p32,Car,3,tool,Y,E4,chinh,box,N,ảnh camera + box chiếu bằng script (không mở CVAT): box Car nằm trên đuôi xe buýt
+lo5,s05f19,p23,Cyclist,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, hàng cây che, không thấy người"
+lo5,s01f40,p21,Cyclist,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, xe bên cạnh che kín"
+lo5,s01f18,p18,Car,2,tool,Y,,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): không kết luận, hàng rào cây che"
+lo2,s01f05,p9,Car,2,tool,Y,OK,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): box ôm xe, hướng đúng"
+lo2,s03f33,p12,Cyclist,2,tool,Y,OK,,box,N,"ảnh camera + box chiếu bằng script (không mở CVAT): người đi xe máy, box ôm đúng, hướng đúng"

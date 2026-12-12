@@ -1,0 +1,82 @@
+{
+  "group": "N36",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "mọi class",
+      "fix": {
+        "dx": -0.37,
+        "dy": 0.36
+      },
+      "evidence": "phép dịch khớp điểm LiDAR nhất: Car (-0.37; 0.33) n=124, Cyclist (-0.36; 0.38) n=67; lo2, lo3, lo5, lo6 gần (0; 0). Sau sửa về (0; 0), E6 giảm 18 -> 5; ảnh camera: 2/3 box gốc lệch thấy được; vote 3 detector: Car lệch (+0.31; -0.36) -> (-0.06; 0.00)",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 5,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "không chỉ số cả lô nào vượt ngưỡng; Bus (n=2) và Truck (n=8) trong 50 m quá ít để xét; ảnh camera: 2 box đúng",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 2,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.14159
+      },
+      "evidence": "ảnh camera: 5/5 Cyclist nhìn rõ quay ngược (lo6, lo2: 3/3 đúng hướng); 73% cặp Cyclist-Car ngược chiều (11 cặp), sau sửa 27%",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 20,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.16,
+        "scale_w": 1.16,
+        "scale_h": 1.16
+      },
+      "evidence": "Car trung vị 3.54x1.49x1.27 (n=135) so với khoảng 4.0x1.73x1.50 ở các lô khác; 0% trong Bảng 4.3. Sau sửa 4.11x1.72x1.48, E3 giảm 49 -> 2; ảnh camera: 2/3 box gốc nhỏ hơn xe; vote 3 detector: tỉ lệ dài Car 0.79 -> 0.92 (lô khác 0.91-0.93)",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "không chỉ số cả lô nào vượt ngưỡng; Car hở mặt đất 0.14 m (n=123); 3 box mở đều bị che, không kết luận thêm",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 3,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "mọi class",
+      "fix": {
+        "dz": -0.46
+      },
+      "evidence": "đáy box hở mặt đất Car 0.52 m (n=128), Cyclist 0.56 m (n=59); lô khác Car 0.05-0.14 m. Sau sửa 0.06 và 0.10 m, E2 giảm 135 -> 76; ảnh camera: 3/3 box gốc lơ lửng; vote 3 detector: đáy Car lệch +0.45 -> -0.01 m",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

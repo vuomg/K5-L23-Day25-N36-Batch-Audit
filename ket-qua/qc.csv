@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p35,Car,a2fd97afcb261e966c3b48aef9767becf27c2851c3b3b5580fee9262f72877ce,tool,E6,chinh,"vote 0/3; hàng cây, điểm rời rạc"
+lo1,s01f59,p1,Cyclist,a2fd97afcb261e966c3b48aef9767becf27c2851c3b3b5580fee9262f72877ce,tool,E6,chinh,vote 0/3; bụi cây
+lo1,s03f21,p2,Pedestrian,a2fd97afcb261e966c3b48aef9767becf27c2851c3b3b5580fee9262f72877ce,tool,E6,chinh,"vote 0/3; trên ảnh là cột cạnh đầu xe, không thấy người (độ chắc thấp)"
+lo1,s03f49,p13,Car,a2fd97afcb261e966c3b48aef9767becf27c2851c3b3b5580fee9262f72877ce,tool,OK,,vote 3/3; chỉ thấy đuôi xe
+lo1,s04f15,p3,Cyclist,a2fd97afcb261e966c3b48aef9767becf27c2851c3b3b5580fee9262f72877ce,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo1,s04f15,p13,Car,a2fd97afcb261e966c3b48aef9767becf27c2851c3b3b5580fee9262f72877ce,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo1,s05f39,p6,Car,a2fd97afcb261e966c3b48aef9767becf27c2851c3b3b5580fee9262f72877ce,tool,E6,chinh,vote 0/3; hàng cây
+lo1,s05f39,p16,Cyclist,a2fd97afcb261e966c3b48aef9767becf27c2851c3b3b5580fee9262f72877ce,tool,OK,,vote 2/3; ảnh và điểm LiDAR khớp
+lo2,s01f44,p6,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,OK,,vote 1/3; bị cột che
+lo2,s01f44,p8,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,OK,,vote 1/3; bị cột che
+lo2,s01f44,p13,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,OK,,vote 2/3; xe van; vote gọi là Car
+lo2,s02f22,p16,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo2,s03f33,p12,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,E7,nhe,"vote 2/3; box lệch dọc xe máy khoảng 0,3-0,5 m"
+lo2,s04f12,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo2,s04f12,p15,Bus,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,OK,,vote 2/3; ảnh và điểm LiDAR khớp
+lo2,s04f12,p19,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo2,s05f28,p20,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,E6,chinh,"vote 0/3; cụm điểm mảnh đứng như cọc, không thấy người"
+lo2,s05f28,p26,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,E6,nang,vote 1/3; box đặt trên chính xe thu dữ liệu (cách 0-1 m)
+lo2,s05f28,p33,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo3,s01f33,p11,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo3,s01f33,p24,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,E6,chinh,"vote 0/3; bãi xe máy và bụi cây, không có ô tô"
+lo3,s03f14,p10,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,E4,chinh,vote 3/3; xe tải nhỏ gắn nhãn Car; box chỉ phủ phần sau
+lo3,s03f45,p11,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,E6,chinh,vote 0/3; tường và hàng rào cây
+lo3,s03f45,p19,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,E6,chinh,vote 0/3; bụi cây
+lo3,s04f59,p8,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,E6,chinh,"vote 0/3; xe đạp đỗ, không có ô tô"
+lo3,s05f12,p4,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,OK,,vote 0/3; sau sửa đầu box đúng hướng người đi xe
+lo3,s05f12,p8,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo3,s05f12,p21,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,OK,,"vote 2/3; xa 48 m, tối (độ chắc thấp)"
+lo3,s05f24,p5,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo4,s02f06,p5,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo4,s02f06,p9,Cyclist,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,tool,OK,,vote 1/3; ảnh và điểm LiDAR khớp
+lo4,s02f06,p13,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,tool,E6,nang,"vote 0/3; đường trống, không có điểm nào cao hơn mặt đường"
+lo4,s02f06,p23,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo4,s04f07,p7,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,tool,E6,chinh,"vote 1/3; xe máy sau lan can, không có ô tô"
+lo4,s04f07,p24,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo4,s04f27,p2,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo4,s05f09,p7,Cyclist,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,tool,OK,,vote 1/3; ảnh và điểm LiDAR khớp
+lo4,s05f09,p8,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,tool,E6,nang,vote 2/3; box đặt trên chính xe thu dữ liệu (cách 0-1 m)
+lo5,s01f18,p5,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,E6,chinh,"vote 0/3; bụi cây tối, điểm rời rạc (độ chắc thấp)"
+lo5,s01f40,p12,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,E6,chinh,vote 0/3; ảnh bị che; điểm là mảng liên tục như hàng cây (độ chắc thấp)
+lo5,s01f40,p15,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,E6,chinh,vote 0/3; ảnh bị che; điểm là mặt phẳng dài hơn box (độ chắc thấp)
+lo5,s01f40,p22,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,E6,chinh,vote 0/3; ảnh bị che; điểm là mảng liên tục (độ chắc thấp)
+lo5,s01f40,p33,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,E4,chinh,"vote 0/3; người đứng cạnh xe đạp đỗ, gắn nhãn Cyclist"
+lo5,s02f33,p25,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,E6,nang,"vote 0/3; không có điểm nào cao hơn mặt đường, không thấy ô tô"
+lo5,s04f13,p4,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,E6,chinh,"vote 0/3; xe đạp đỗ, không có ô tô"
+lo5,s04f13,p9,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo5,s04f58,p6,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,E6,chinh,vote 0/3; cọc và hàng rào
+lo5,s04f58,p13,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo5,s04f58,p21,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo5,s05f19,p27,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,tool,E6,chinh,vote 0/3; hàng rào cây
+lo6,s01f43,p30,Car,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,E6,chinh,vote 0/3; box trên bụi cây sau một xe khác
+lo6,s01f56,p19,Car,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo6,s02f34,p5,Pedestrian,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,E6,chinh,vote 0/3; tường và thân cây (độ chắc thấp)
+lo6,s03f57,p8,Car,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,E6,chinh,vote 0/3; bụi cây
+lo6,s03f57,p33,Car,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,E6,chinh,vote 2/3; hàng rào; cạnh đó là người đi xe đạp
+lo6,s03f57,p37,Cyclist,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,E6,chinh,vote 0/3; bụi cây
+lo6,s04f47,p3,Car,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo6,s04f47,p5,Car,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,OK,,vote 3/3; ảnh và điểm LiDAR khớp
+lo6,s04f47,p15,Car,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,E6,nang,vote 1/3; box đặt trên chính xe thu dữ liệu (cách 0-1 m)
+lo6,s05f41,p3,Cyclist,c70bf97944717f27a4c3561bd4f84aca9760d49056303b177da1a029ba4015e9,tool,E6,chinh,vote 0/3; thân và tán cây

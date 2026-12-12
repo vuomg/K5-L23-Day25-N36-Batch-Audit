@@ -11,8 +11,8 @@ Two kinds of rules, found by name:
   batch_rule_*(lot, ctx)  -> {"flag": bool, "type": "L-…", "evidence": {...}} for a whole lot
 `lot` is the list of every box in the lot (all frames). `ctx` gives ctx.points_in(box),
 ctx.ground_z(box) and ctx.neighbors(box, r), each read from the frame the box belongs to.
-The starter ships three box rules from Day 24 and ONE lot rule (median box base per class).
-The other lot rules, and the thresholds, are the group's work: write them from audit_plan.md.
+Box rules come from Day 24. Lot rules cover height (L-Z), size (L-SIZE), position (L-XY)
+and heading (L-YAW); thresholds follow ket-qua/audit_plan.md and its change log.
 """
 
 import argparse
@@ -108,23 +108,151 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+# Lot rules only judge classes with enough boxes in the lot.
+MIN_N = 10
+# Median (length, width, height) the model usually produces, taken across the six lots.
+# The model draws cars shorter than the VF reference, so Table 4.3 alone is too blunt here.
+TYPICAL_SIZE = {"Car": (4.04, 1.73, 1.50), "Cyclist": (1.89, 0.70, 1.75)}
+# Typical (box base - local ground) on lots without a height problem.
+TYPICAL_GAP = 0.08
+SHIFTS = np.round(np.arange(-1.5, 1.51, 0.05), 2)
+
+
+def of_class(lot, cls):
+    return [b for b in lot if b["label"] == cls]
+
+
+def result(flag, kind, evidence):
+    return {"flag": flag, "type": kind if flag else "L-NONE", "evidence": evidence}
+
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
-    evidence, flag = {}, False
-    for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+    """L-Z: median gap between box base and the ground around it above 0.3 m in every measured class.
+
+    A lot-wide height error lifts all classes together; one class alone just over the line is
+    usually terrain (seen on lo1 cyclists, 0.31 m, while its 142 cars sit at 0.08 m).
+    The price: a height error confined to one class is missed.
+
+    Measured against local ground, not REF_BASE, so a sloped road does not raise a false alarm.
+    Pedestrians are left out: they often stand on kerbs and there are few of them.
+    """
+    evidence, gaps = {}, []
+    for cls in TYPICAL_SIZE:
+        group = of_class(lot, cls)
+        found = [base(b) - g for b in group if (g := ctx.ground_z(b)) is not None]
+        if len(found) < MIN_N:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
+        gap = statistics.median(found)
+        key = cls.lower()
+        evidence[f"n_{key}"] = len(group)
+        evidence[f"median_base_{key}"] = round(statistics.median(base(b) for b in group), 3)
+        evidence[f"median_gap_ground_{key}"] = round(gap, 3)
+        gaps.append(gap)
+    flag = bool(gaps) and all(abs(g) > 0.3 for g in gaps)
+    if flag:
+        evidence["suggest_dz"] = round(TYPICAL_GAP - statistics.mean(gaps), 2)
+    return result(flag, "L-Z", evidence)
+
+
+def batch_rule_size(lot, ctx):
+    """L-SIZE: overall scale (geometric mean of the l, w, h ratios) more than 8% from typical."""
+    evidence, flag = {}, False
+    for cls, typical in TYPICAL_SIZE.items():
+        group = of_class(lot, cls)
+        if len(group) < MIN_N:
+            continue
+        medians = [statistics.median(b[k] for b in group) for k in "lwh"]
+        scale = math.prod(m / t for m, t in zip(medians, typical)) ** (1 / 3)
+        if abs(scale - 1) > 0.08:
             flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
-    return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
+            key = cls.lower()
+            low_high = SIZES[cls]
+            inside = sum(all(lo <= b[k] <= hi for k, (lo, hi) in zip("lwh", low_high)) for b in group)
+            evidence.update({
+                f"n_{key}": len(group),
+                f"median_lwh_{key}": [round(m, 2) for m in medians],
+                f"typical_lwh_{key}": list(typical),
+                f"scale_{key}": round(scale, 3),
+                f"share_in_table_4_3_{key}": round(inside / len(group), 2),
+                f"suggest_scale_{key}": round(1 / scale, 2),
+            })
+    return result(flag, "L-SIZE", evidence)
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def best_shift(boxes, ctx):
+    """The single (dx, dy) that puts the most above-ground LiDAR points inside all these boxes."""
+    sx, sy = (a.ravel() for a in np.meshgrid(SHIFTS, SHIFTS, indexing="ij"))
+    total, used = np.zeros(len(sx)), 0
+    for box in boxes:
+        ground = ctx.ground_z(box)
+        if ground is None:
+            continue
+        pts = ctx.points(box["frame"])
+        dx, dy, z = pts[:, 0] - box["x"], pts[:, 1] - box["y"], pts[:, 2]
+        near = ((np.abs(dx) < 5) & (np.abs(dy) < 5) & (z > ground + 0.3)
+                & (z < ground + max(box["h"], 1.5) + 0.3))
+        dx, dy = dx[near], dy[near]
+        if len(dx) < 10:
+            continue
+        c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+        u, v = c * dx + s * dy, -s * dx + c * dy
+        du, dv = c * sx + s * sy, -s * sx + c * sy
+        counts = ((np.abs(u[None, :] - du[:, None]) <= box["l"] / 2)
+                  & (np.abs(v[None, :] - dv[:, None]) <= box["w"] / 2)).sum(axis=1)
+        if counts.max() >= 10:
+            total += counts / counts.max()
+            used += 1
+    if used < MIN_N:
+        return None
+    top = total >= total.max() * 0.99
+    zero = int(np.argmin(np.hypot(sx, sy)))
+    return float(sx[top].mean()), float(sy[top].mean()), used, total.max() / used, total[zero] / used
+
+
+def batch_rule_xy(lot, ctx):
+    """L-XY: every measured class wants the same kind of move, more than 0.25 m.
+
+    Requiring all classes keeps a size error on one class (which also moves the best fit) out.
+    """
+    evidence, found = {}, []
+    for cls in TYPICAL_SIZE:
+        fit = best_shift(of_class(lot, cls), ctx)
+        if fit is None:
+            continue
+        x, y, used, at_best, at_zero = fit
+        key = cls.lower()
+        evidence.update({
+            f"n_{key}": used,
+            f"best_shift_{key}": [round(x, 2), round(y, 2)],
+            f"fit_at_best_{key}": round(at_best, 3),
+            f"fit_now_{key}": round(at_zero, 3),
+        })
+        found.append((x, y))
+    flag = bool(found) and all(math.hypot(x, y) > 0.25 for x, y in found)
+    if flag:
+        evidence["suggest_dx_dy"] = [round(statistics.mean(v), 2) for v in zip(*found)]
+    return result(flag, "L-XY", evidence)
+
+
+def batch_rule_yaw(lot, ctx):
+    """L-YAW: among Cyclist-Car pairs within 8 m that share a road axis, over 60% point opposite ways.
+
+    A hint only (two-way traffic produces opposite pairs too): confirm on the camera images.
+    """
+    cyclists = of_class(lot, "Cyclist")
+    same = opposite = 0
+    for box in cyclists:
+        for other in ctx.neighbors(box, 8):
+            if other["label"] != "Car":
+                continue
+            diff = abs((box["yaw"] - other["yaw"] + math.pi) % math.tau - math.pi)
+            same += diff < math.pi / 4
+            opposite += diff > 3 * math.pi / 4
+    pairs = same + opposite
+    share = opposite / pairs if pairs else 0.0
+    flag = len(cyclists) >= MIN_N and pairs >= MIN_N and share > 0.6
+    return result(flag, "L-YAW", {"n_cyclist": len(cyclists), "parallel_pairs": pairs,
+                                  "share_opposite": round(share, 2)})
 
 
 def read_lot(path):
